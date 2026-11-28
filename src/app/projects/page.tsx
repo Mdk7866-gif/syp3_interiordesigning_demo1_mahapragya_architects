@@ -18,13 +18,13 @@ export default function ProjectsPage() {
       <p className="mt-4 max-w-xl text-base leading-7 text-muted">
         Homes and one office. Open a project for a short note and the full set of photographs.
       </p>
-      <ul className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2">
+      <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
         {projects.map((project, index) => {
           const cover = project.images[0];
 
           return (
-            <li key={project.slug}>
-              <Link href={`/projects/${project.slug}`} className="group block">
+            <li key={project.slug} className="border border-line bg-paper">
+              <Link href={`/projects/${project.slug}`} className="group block h-full">
                 <Image
                   src={cover.src}
                   alt={cover.alt}
@@ -32,15 +32,17 @@ export default function ProjectsPage() {
                   height={cover.height}
                   priority={index < 2}
                   sizes="(min-width: 640px) 50vw, 100vw"
-                  className="aspect-[4/3] w-full bg-paper object-cover"
+                  className="aspect-[4/3] w-full border-b border-line object-cover"
                 />
-                <h2 className="mt-4 font-serif text-3xl tracking-tight text-foreground">
-                  {project.name}
-                </h2>
-                <p className="mt-1 text-sm text-muted">
-                  {project.size ? `${project.category} · ${project.size}` : project.category}
-                </p>
-                <p className="mt-3 max-w-md text-sm leading-6 text-muted">{project.summary}</p>
+                <div className="p-5">
+                  <h2 className="font-serif text-3xl tracking-tight text-foreground">
+                    {project.name}
+                  </h2>
+                  <p className="mt-1 text-sm text-muted">
+                    {project.size ? `${project.category} · ${project.size}` : project.category}
+                  </p>
+                  <p className="mt-3 text-sm leading-6 text-muted">{project.summary}</p>
+                </div>
               </Link>
             </li>
           );
