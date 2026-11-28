@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mahapragya Architects demo
 
-## Getting Started
+Context file for this website. Read this at the start of a new chat before changing the site.
 
-First, run the development server:
+This is a frontend-only demo for an interior design studio. It is not the studio’s finished marketing site. Project photographs are stand-in images. Copy on Services and About is dummy copy.
+
+## Stack
+
+- Next.js 16.4.6, React 19, TypeScript, Tailwind CSS 4
+- App Router, source in `src/`
+- `cacheComponents` and `partialPrefetching` are already on in `next.config.ts`. Do not turn them off without a reason.
+- No separate backend. Do not add a database, auth, or API unless asked.
+- Do not commit or push unless asked. The private GitHub repo is `Mdk7866-gif/syp3_interiordesigning_demo1_mahapragya_architects`.
+
+## Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. `/` redirects to `/projects`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| URL | File | What it is |
+| --- | --- | --- |
+| `/` | `src/app/page.tsx` | Redirects to `/projects` |
+| `/projects` | `src/app/projects/page.tsx` | Project grid. One card per entry in `projects` |
+| `/projects/[slug]` | `src/app/projects/[slug]/page.tsx` | Project title, short note, and every photo. Unknown slugs call `notFound()` |
+| `/services` | `src/app/services/page.tsx` | Dummy services |
+| `/about` | `src/app/about/page.tsx` | Dummy studio story and visit details |
+| Not found | `src/app/not-found.tsx` | Missing pages |
 
-## Learn More
+`generateStaticParams` in the project page lists every slug. The page awaits `params` inside `<Suspense>` because Cache Components is enabled. Do not call `new Date()` or other unstable values during render.
 
-To learn more about Next.js, take a look at the following resources:
+## Shared chrome
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app/layout.tsx` wraps every page with the header, footer, and WhatsApp button.
+- `src/components/site-header.tsx` is a client component. Desktop shows Projects, Services, and About. Below `md`, those links sit behind a hamburger. The menu closes when the route changes.
+- `src/components/logo.tsx` is the SVG monogram used in the header and footer. `tone="light"` is for the dark footer.
+- `src/components/site-footer.tsx` is a dark band (`#241e1a`) so it does not blend into the page. It includes address, hours, phone, and email.
+- `src/components/whatsapp-button.tsx` is a fixed green button. On small screens it is the icon only. From `sm` up it also shows “Chat on WhatsApp”.
+- `src/app/favicon.ico` is the same monogram, dark square with a cream M.
+- `src/app/globals.css` holds the warm page colors: background `#f4f0ea`, ink `#1c1916`, accent `#6e4b34`. Fonts are Outfit and Cormorant Garamond, loaded in the root layout.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Studio details
 
-## Deploy on Vercel
+Kept in `src/data/studio.ts` so the footer, About, Services, and WhatsApp button stay in sync.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Address: "Mahapragya", Bhavani Peth, behind Bhawani Hospital, Solapur, Maharashtra 413002
+- Hours: Monday – Saturday, 11:00 AM – 6:00 PM
+- Phone and WhatsApp: +91 98900 06030 (`https://wa.me/919890006030`)
+- Email: mahapragyaarchitects@gmail.com
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+An earlier placeholder WhatsApp number, 8511274216, is no longer used.
+
+## Projects
+
+All project content lives in `src/data/projects.ts`. Add a new project there. The list page and the dynamic route pick it up. Each project has `slug`, `name`, `category`, `size`, `summary`, `description`, and `images`. An empty `size` is hidden on the card.
+
+| Slug | Name | Photos folder |
+| --- | --- | --- |
+| `a-restrained-retreat` | A Restrained Retreat | `public/a-restrained-retreat/` |
+| `silver-lining-mansion` | Silver Lining Mansion | `public/silver-lining-mansion/` |
+| `hi-tech` | Hi-Tech | `public/hi-tech/` |
+| `abhishek-agarwal` | Residence 171 | `public/abhishek-agarwal/` |
+| `manor-house` | Manor House | `public/manor-house/` |
+| `casa-opulence` | Casa Opulence | `public/casa-opulence/` |
+| `parkview` | Parkview | `public/parkview/` |
+
+Images are WebP. Each record stores `src`, `alt`, `width`, and `height` for `next/image`. The first image is the card cover and the full-width photo on the detail page.
+
+These photographs were saved from Designer's Circle portfolio pages for the demo only. Do not describe them as Mahapragya Architects’ own completed work.
+
+`public/` also still has the unused Create Next App files `file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, and `window.svg`.
+
+## Folder map
+
+```text
+src/app/                 routes, root layout, global CSS, favicon
+src/app/projects/        list and [slug] detail
+src/components/          header, footer, logo, WhatsApp button
+src/data/projects.ts     project list and image metadata
+src/data/studio.ts       address, hours, phone, email, WhatsApp link
+public/<project-slug>/   WebP photographs for that project
+somecontextaboutnextjs.md  general Next.js preferences for this user’s sites
+```
+
+## When continuing
+
+- Keep the site mobile-first. Most visitors are on phones.
+- Match the current type, warm paper pages, and dark footer.
+- Prefer editing `projects.ts` and `studio.ts` over hard-coding new copy in pages.
+- Add SEO only when asked.
