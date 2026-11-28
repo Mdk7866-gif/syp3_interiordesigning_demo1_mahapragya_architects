@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Photo } from "@/components/photo";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
@@ -25,14 +25,15 @@ export default function ProjectsPage() {
           return (
             <li key={project.slug} className="border border-line bg-paper">
               <Link href={`/projects/${project.slug}`} className="group block h-full">
-                <Image
+                <Photo
                   src={cover.src}
                   alt={cover.alt}
                   width={cover.width}
                   height={cover.height}
                   priority={index < 2}
+                  crop
                   sizes="(min-width: 640px) 50vw, 100vw"
-                  className="aspect-[4/3] w-full border-b border-line object-cover"
+                  className="border-b border-line"
                 />
                 <div className="p-5">
                   <h2 className="font-serif text-3xl tracking-tight text-foreground">

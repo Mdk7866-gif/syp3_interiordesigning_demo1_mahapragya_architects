@@ -72,7 +72,7 @@ All project content lives in `src/data/projects.ts`. Add a new project there. Th
 | `casa-opulence` | Casa Opulence | `public/casa-opulence/` |
 | `parkview` | Parkview | `public/parkview/` |
 
-Images are WebP. Each record stores `src`, `alt`, `width`, and `height` for `next/image`. The first image is the card cover. On the detail page it is the first photo, not a wider hero.
+Images are WebP. Each record stores `src`, `alt`, `width`, and `height`. `src/components/photo.tsx` reserves that box before the file arrives, shows a spinner until the image loads, and lazy-loads every photo except the first ones on screen. Project cards stay 4:3. Detail photos keep their own shape on phones and crop to an even 4:3 grid from `md`. The first image is the card cover. On the detail page it is the first photo, not a wider hero.
 
 These photographs were saved from Designer's Circle portfolio pages for the demo only. Do not describe them as Mahapragya Architects’ own completed work.
 
@@ -83,7 +83,8 @@ These photographs were saved from Designer's Circle portfolio pages for the demo
 ```text
 src/app/                 routes, root layout, global CSS, favicon
 src/app/projects/        list and [slug] detail
-src/components/          header, footer, logo, WhatsApp button, social link list
+src/components/          header, footer, logo, photo frame, WhatsApp button, social link list
+src/components/photo.tsx reserves image space, shows a loading spinner, and lazy-loads off-screen photos
 src/components/social_media_icon/  Instagram, Facebook, and LinkedIn SVG marks
 src/data/projects.ts     project list and image metadata
 src/data/studio.ts       address, hours, phone, email, WhatsApp link, social URLs, map
