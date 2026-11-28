@@ -40,7 +40,7 @@ Open http://localhost:3000. `/` redirects to `/projects`.
 - `src/components/logo.tsx` is the SVG monogram used in the header and footer. `tone="light"` is for the dark footer.
 - `src/components/site-footer.tsx` is a dark band (`#241e1a`) so it does not blend into the page. It includes address, hours, phone, email, brand social icons, and a map. This project uses `site-header.tsx` and `site-footer.tsx`, not `Navbar.tsx` and `Footer.tsx`.
 - Social marks live in `src/components/social_media_icon/` (`instagram.tsx`, `facebook.tsx`, `linkedin.tsx`). `src/components/studio-socials.tsx` imports them. The footer shows icons only. About shows each icon with its handle.
-- `src/components/whatsapp-button.tsx` is a fixed green button. On small screens it is the icon only. From `sm` up it also shows “Chat on WhatsApp”.
+- `src/components/whatsapp-button.tsx` is a fixed green button. On small screens it is the icon only. From `sm` up it also shows “Chat on WhatsApp”. The chat opens with a pre-filled message for the current page: the open project, services, the studio visit, or the project list.
 - `src/app/favicon.ico` is the same monogram, dark square with a cream M.
 - `src/app/globals.css` holds the warm page colors: background `#f4f0ea`, ink `#1c1916`, accent `#6e4b34`. Fonts are Outfit and Cormorant Garamond, loaded in the root layout.
 
