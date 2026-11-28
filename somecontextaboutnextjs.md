@@ -1,3 +1,5 @@
+# NEXT.JS project setup
+
 # Website Project Context
 
 Paste this brief at the start of a website project.
@@ -32,6 +34,25 @@ Use the specific business type I give you to guide the site’s content, page st
 - Load fonts and other assets efficiently. Avoid unnecessary animations, blocking work, and third-party scripts.
 - Consider caching and static asset delivery when appropriate. Do not claim a latency target can be guaranteed without measuring the deployed site under the relevant hosting and network conditions.
 
+## Shared site components and logo
+
+- When the site needs shared navigation or page-end content, create reusable `Navbar.tsx` and `Footer.tsx` components in `src/components/` and use them consistently across the relevant pages.
+- Make the navbar work well on mobile. Use an accessible hamburger menu when the navigation needs a compact mobile layout, with clear open and close behavior and keyboard support.
+- When I ask for a website logo, create it as an **SVG** and place the reusable logo component or asset in `src/components/`. Keep it consistent with the site’s visual identity and make it usable at different sizes. Since SVGs are vector assets, keep them in SVG format rather than converting them to WebP.
+
+## WhatsApp and social media links
+
+- When I request a WhatsApp button, make it a fixed, floating button that opens a chat with the business. Use **8511274216** as the default number unless I provide a different one for that project. Format the WhatsApp link correctly for the number, including the country code when needed, and keep the number in one clear project configuration source so it is easy to change.
+- Give the button an accessible label, a recognizable inline SVG WhatsApp icon, and safe link attributes when it opens a new tab. Make sure it is visible and usable on mobile without covering important controls or content.
+- When I request Facebook, Instagram, LinkedIn, or other social links in the footer, render only the accounts and URLs supplied for that project. Keep social link data centralized and reusable.
+- Put reusable social platform icon components in **`src/components/social_media_icon/`** and import them wherever needed, such as the footer. Use inline SVG icons with consistent sizing, accessible labels on links, and safe external-link attributes. Follow the supplied icon-code example as a style and implementation reference; do not copy unrelated project-specific imports or data blindly.
+
+## Responsive, mobile-first design
+
+- Make every website fully responsive. Assume most visitors will use mobile phones, and design and build the mobile experience first.
+- Ensure layouts, navigation, text, images, forms, and calls to action work well across small phones, larger phones, tablets, laptops, and desktop screens.
+- Keep mobile interactions comfortable: readable text, touch-friendly controls, clear navigation, and no horizontal overflow. Adapt the layout to the content instead of merely shrinking the desktop design.
+
 ## Routing
 
 - Choose routes based on the site’s content and user flows. Use **dynamic routes** for repeating pages whose content varies by a value, such as a slug or ID (for example, product, article, or profile pages).
@@ -53,6 +74,13 @@ There are two possible starting points:
 
 If I ask you to create a website in a new project, set up the project and build the requested site in it.
 
+## README as the project handoff
+
+- Treat the project’s `README.md` as the context document for future chats and agents. Before making changes, read the existing README and preserve useful project-specific information.
+- When you create a project, add or update its README. As work meaningfully changes the site, update the README without waiting for me to remember to ask. Keep it accurate at the end of the task; routine edits that do not change project context do not need a README update.
+- Briefly document what the website is for, its main pages or features, the directory structure, and the purpose of important files. Include relevant setup or run instructions and notable technical decisions when useful.
+- Keep the README concise and specific to the actual project. Do not replace it with generic template text or claim features that have not been implemented.
+
 ## Quality and SEO
 
 Build the website I describe with a polished, responsive interface and a maintainable implementation. Match any supplied design references and requirements. Add SEO metadata and related SEO work when I request it; I may ask for SEO as a separate step after the site is built.
@@ -67,5 +95,9 @@ If I explicitly ask you to create and push a GitHub repository:
 - Follow the GitHub CLI or other available authenticated workflow, and report the repository and push result.
 
 Do not create a GitHub repository, commit, or push unless I ask you to.
+
+
+
+
 
 

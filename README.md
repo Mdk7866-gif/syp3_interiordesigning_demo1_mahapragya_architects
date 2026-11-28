@@ -26,7 +26,7 @@ Open http://localhost:3000. `/` redirects to `/projects`.
 | --- | --- | --- |
 | `/` | `src/app/page.tsx` | Redirects to `/projects` |
 | `/projects` | `src/app/projects/page.tsx` | Project grid. One card per entry in `projects` |
-| `/projects/[slug]` | `src/app/projects/[slug]/page.tsx` | Project title, short note, and every photo. Unknown slugs call `notFound()` |
+| `/projects/[slug]` | `src/app/projects/[slug]/page.tsx` | Project title, short note, and every photo. Unknown slugs call `notFound()`. On phones each photo keeps its own shape. From `md` up, photos sit in an even two-column 4:3 grid |
 | `/services` | `src/app/services/page.tsx` | Dummy services |
 | `/about` | `src/app/about/page.tsx` | Dummy studio story and visit details |
 | Not found | `src/app/not-found.tsx` | Missing pages |
@@ -38,7 +38,8 @@ Open http://localhost:3000. `/` redirects to `/projects`.
 - `src/app/layout.tsx` wraps every page with the header, footer, and WhatsApp button.
 - `src/components/site-header.tsx` is a client component. Desktop shows Projects, Services, and About. Below `md`, those links sit behind a hamburger. The menu closes when the route changes.
 - `src/components/logo.tsx` is the SVG monogram used in the header and footer. `tone="light"` is for the dark footer.
-- `src/components/site-footer.tsx` is a dark band (`#241e1a`) so it does not blend into the page. It includes address, hours, phone, and email.
+- `src/components/site-footer.tsx` is a dark band (`#241e1a`) so it does not blend into the page. It includes address, hours, phone, email, brand social icons, and a map. This project uses `site-header.tsx` and `site-footer.tsx`, not `Navbar.tsx` and `Footer.tsx`.
+- Social marks live in `src/components/social_media_icon/` (`instagram.tsx`, `facebook.tsx`, `linkedin.tsx`). `src/components/studio-socials.tsx` imports them. The footer shows icons only. About shows each icon with its handle.
 - `src/components/whatsapp-button.tsx` is a fixed green button. On small screens it is the icon only. From `sm` up it also shows “Chat on WhatsApp”.
 - `src/app/favicon.ico` is the same monogram, dark square with a cream M.
 - `src/app/globals.css` holds the warm page colors: background `#f4f0ea`, ink `#1c1916`, accent `#6e4b34`. Fonts are Outfit and Cormorant Garamond, loaded in the root layout.
@@ -71,7 +72,7 @@ All project content lives in `src/data/projects.ts`. Add a new project there. Th
 | `casa-opulence` | Casa Opulence | `public/casa-opulence/` |
 | `parkview` | Parkview | `public/parkview/` |
 
-Images are WebP. Each record stores `src`, `alt`, `width`, and `height` for `next/image`. The first image is the card cover and the full-width photo on the detail page.
+Images are WebP. Each record stores `src`, `alt`, `width`, and `height` for `next/image`. The first image is the card cover. On the detail page it is the first photo, not a wider hero.
 
 These photographs were saved from Designer's Circle portfolio pages for the demo only. Do not describe them as Mahapragya Architects’ own completed work.
 
@@ -82,12 +83,13 @@ These photographs were saved from Designer's Circle portfolio pages for the demo
 ```text
 src/app/                 routes, root layout, global CSS, favicon
 src/app/projects/        list and [slug] detail
-src/components/          header, footer, logo, WhatsApp button
+src/components/          header, footer, logo, WhatsApp button, social link list
+src/components/social_media_icon/  Instagram, Facebook, and LinkedIn SVG marks
 src/data/projects.ts     project list and image metadata
-src/data/studio.ts       address, hours, phone, email, WhatsApp link
+src/data/studio.ts       address, hours, phone, email, WhatsApp link, social URLs, map
 public/<project-slug>/   WebP photographs for that project
 public/founder-arvind-kulkarni.webp  Generated portrait used on the About page
-somecontextaboutnextjs.md  general Next.js preferences for this user’s sites
+somecontextaboutnextjs.md  general preferences for this user’s Next.js sites. Read it with this README. This README wins when they disagree about this project.
 ```
 
 ## When continuing
