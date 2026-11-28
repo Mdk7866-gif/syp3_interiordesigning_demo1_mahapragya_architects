@@ -47,12 +47,15 @@ Open http://localhost:3000. `/` redirects to `/projects`.
 
 Kept in `src/data/studio.ts` so the footer, About, Services, and WhatsApp button stay in sync.
 
-- Address: "Mahapragya", Bhavani Peth, behind Bhawani Hospital, Solapur, Maharashtra 413002
+- Address: 402, Iris Business Centre, Senapati Bapat Road, Shivajinagar, Pune, Maharashtra 411016
 - Hours: Monday – Saturday, 11:00 AM – 6:00 PM
-- Phone and WhatsApp: +91 98900 06030 (`https://wa.me/919890006030`)
-- Email: mahapragyaarchitects@gmail.com
-
-An earlier placeholder WhatsApp number, 8511274216, is no longer used.
+- Phone and WhatsApp: +91 85112 74216 (`https://wa.me/918511274216`)
+- Email: studio@mahapragyaarchitects.in
+- Instagram: @mahapragya.architects
+- Facebook: facebook.com/mahapragyaarchitects
+- LinkedIn: linkedin.com/company/mahapragya-architects
+- A Google Map of the Pune address is on the footer and the About page.
+- Founder on the About page: Arvind Kulkarni, a fictional demo biography. His portrait is `public/founder-arvind-kulkarni.webp`, a generated image, not a photograph of a real person.
 
 ## Projects
 
@@ -83,6 +86,7 @@ src/components/          header, footer, logo, WhatsApp button
 src/data/projects.ts     project list and image metadata
 src/data/studio.ts       address, hours, phone, email, WhatsApp link
 public/<project-slug>/   WebP photographs for that project
+public/founder-arvind-kulkarni.webp  Generated portrait used on the About page
 somecontextaboutnextjs.md  general Next.js preferences for this user’s sites
 ```
 

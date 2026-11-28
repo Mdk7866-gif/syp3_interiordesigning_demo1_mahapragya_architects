@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { StudioMap } from "@/components/studio-map";
+import { StudioSocials } from "@/components/studio-socials";
 import { studio } from "@/data/studio";
 
 const links = [
@@ -39,6 +41,9 @@ export function SiteFooter() {
               </a>
             </li>
           </ul>
+          <div className="mt-6">
+            <StudioSocials tone="light" />
+          </div>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
             {links.map((link) => (
               <li key={link.href}>
@@ -48,6 +53,9 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
+        </div>
+        <div className="overflow-hidden border border-white/10 sm:col-span-2 lg:col-span-3">
+          <StudioMap className="h-56 w-full grayscale sm:h-64" />
         </div>
       </div>
       <div className="border-t border-white/10">

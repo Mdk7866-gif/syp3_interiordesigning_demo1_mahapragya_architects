@@ -72,17 +72,20 @@ async function ProjectContent({
       </h1>
       <p className="mt-4 text-sm text-muted">{project.size}</p>
       <p className="mt-6 max-w-2xl text-base leading-7 text-foreground">{project.description}</p>
-      <ul className="mt-10 grid grid-cols-1 items-start gap-3 md:grid-cols-2 md:gap-4">
+      <ul className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
         {project.images.map((image, index) => (
-          <li key={image.src} className={index === 0 ? "md:col-span-2" : undefined}>
+          <li
+            key={image.src}
+            className="overflow-hidden bg-paper md:relative md:aspect-[4/3]"
+          >
             <Image
               src={image.src}
               alt={image.alt}
               width={image.width}
               height={image.height}
               priority={index === 0}
-              sizes={index === 0 ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
-              className="h-auto w-full bg-paper"
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="h-auto w-full md:absolute md:inset-0 md:h-full md:w-full md:object-cover"
             />
           </li>
         ))}

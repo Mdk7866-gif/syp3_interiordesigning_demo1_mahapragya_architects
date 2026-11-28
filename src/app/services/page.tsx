@@ -32,7 +32,7 @@ export default function ServicesPage() {
       <p className="text-xs tracking-[0.22em] text-muted uppercase">Studio</p>
       <h1 className="mt-3 font-serif text-4xl tracking-tight text-foreground sm:text-5xl">Services</h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-        Mahapragya Architects designs and delivers interiors for homes and small workplaces in Solapur.
+        Mahapragya Architects designs and delivers interiors for homes and small workplaces in Pune.
         The notes below are sample copy for this demo.
       </p>
       <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
