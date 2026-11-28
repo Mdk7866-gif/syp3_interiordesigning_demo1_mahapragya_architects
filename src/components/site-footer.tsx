@@ -42,7 +42,7 @@ export function SiteFooter() {
             </li>
           </ul>
           <div className="mt-6">
-            <StudioSocials tone="light" />
+            <StudioSocials variant="icons" />
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
             {links.map((link) => (
