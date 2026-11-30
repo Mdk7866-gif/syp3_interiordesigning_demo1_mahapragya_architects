@@ -22,7 +22,7 @@ Open http://localhost:3000. `/` redirects to `/projects`.
 
 ## Deployed website
 
-Production: https://syp3interiordesigningdemo1mahapragyaarchitects-fe4axpghu.vercel.app
+Production: https://syp3interiordesigningdemo1mahapragy.vercel.app
 
 To find the current deployment URL later, run `vercel ls` from this project directory or open this project's **Deployments** page in the Vercel dashboard. The local `.vercel/project.json` links the project but does not contain its deployment URL.
 
