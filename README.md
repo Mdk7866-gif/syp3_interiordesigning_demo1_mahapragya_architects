@@ -1,5 +1,9 @@
 # Mahapragya Architects demo
 
+## Live website
+
+[https://syp3interiordesigningdemo1mahapragy.vercel.app](https://syp3interiordesigningdemo1mahapragy.vercel.app)
+
 Context file for this website. Read this at the start of a new chat before changing the site.
 
 This is a frontend-only demo for an interior design studio. It is not the studio’s finished marketing site. Project photographs are stand-in images. Copy on Services and About is dummy copy.
