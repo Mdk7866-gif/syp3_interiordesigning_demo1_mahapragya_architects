@@ -53,12 +53,12 @@ export function SiteHeader() {
         </nav>
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center border border-line text-foreground md:hidden"
+          className="inline-flex h-11 items-center justify-center gap-2 border border-line px-3 text-foreground md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
         >
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+          <span className="text-sm font-medium">{open ? "Close" : "Menu"}</span>
           {open ? (
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M6 6l12 12M18 6L6 18" />
