@@ -13,6 +13,7 @@ This is a frontend-only demo for an interior design studio. It is not the studio
 - Next.js 16.4.6, React 19, TypeScript, Tailwind CSS 4
 - App Router, source in `src/`
 - `cacheComponents` and `partialPrefetching` are already on in `next.config.ts`. Do not turn them off without a reason.
+- Image optimization is intentionally off. See **Images and Vercel** below. Do not turn it back on unless asked.
 - No separate backend. Do not add a database, auth, or API unless asked.
 - Do not commit or push unless asked. The private GitHub repo is `Mdk7866-gif/syp3_interiordesigning_demo1_mahapragya_architects`.
 
@@ -82,7 +83,7 @@ All project content lives in `src/data/projects.ts`. Add a new project there. Th
 | `casa-opulence` | Casa Opulence | `public/casa-opulence/` |
 | `parkview` | Parkview | `public/parkview/` |
 
-Images are WebP. Each record stores `src`, `alt`, `width`, and `height`. `src/components/photo.tsx` reserves that box before the file arrives, shows a spinner until the image loads, and lazy-loads every photo except the first ones on screen. Project cards stay 4:3. Detail photos keep their own shape on phones and crop to an even 4:3 grid from `md`. The first image is the card cover. On the detail page it is the first photo, not a wider hero.
+Images are WebP. Each record stores `src`, `alt`, `width`, and `height`. `src/components/photo.tsx` still uses `next/image`. It reserves that box before the file arrives, shows a spinner until the image loads, and lazy-loads every photo except the first ones on screen. It does not send photos through Vercel’s optimizer. See **Images and Vercel**. Project cards stay 4:3. Detail photos keep their own shape on phones and crop to an even 4:3 grid from `md`. The first image is the card cover. On the detail page it is the first photo, not a wider hero.
 
 These photographs were saved from Designer's Circle portfolio pages for the demo only. Do not describe them as Mahapragya Architects’ own completed work.
 
@@ -102,6 +103,16 @@ public/<project-slug>/   WebP photographs for that project
 public/founder-arvind-kulkarni.webp  Generated portrait used on the About page
 somecontextaboutnextjs.md  general preferences for this user’s Next.js sites. Read it with this README. This README wins when they disagree about this project.
 ```
+
+## Images and Vercel
+
+`next.config.ts` sets `images.unoptimized: true`. Photos are already WebP in `public/`, and the browser loads those files directly. `next/image` is still used for layout, sizing, and lazy loading. It must not request `/_next/image`.
+
+This is on purpose. The free Vercel plan’s image-optimization quota was used up, and deployed photos stopped loading. The owner cannot pay for Vercel image optimization yet. Leaving optimization off may use more bandwidth because phones download the full WebP, and that is accepted for this demo.
+
+Do not remove `images.unoptimized` or turn optimization back on during ordinary work.
+
+Turn it back on only when the owner says they can pay, or says something like “I have money now, optimize the images.” Then set `images.unoptimized` to `false` or delete that `images` block, keep `next/image`, redeploy, and update this section. Do not do that step until they ask.
 
 ## When continuing
 

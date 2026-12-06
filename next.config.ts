@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Serve public/ WebP files directly. Vercel image optimization is off until paid.
+  images: {
+    unoptimized: true,
+  },
   experimental: {
     agentFeedback: true,
   },
