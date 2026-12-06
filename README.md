@@ -110,6 +110,8 @@ somecontextaboutnextjs.md  general preferences for this user’s Next.js sites. 
 
 This is on purpose. The free Vercel plan’s image-optimization quota was used up, and deployed photos stopped loading. The owner cannot pay for Vercel image optimization yet. Leaving optimization off may use more bandwidth because phones download the full WebP, and that is accepted for this demo.
 
+All 142 WebP files in `public/` were re-encoded to about 25% of their previous file sizes (roughly 75% smaller) to reduce download size. They keep their dimensions, but the very low encoder quality settings can visibly reduce image quality. The original files were replaced; no original backups are kept in this repository.
+
 Do not remove `images.unoptimized` or turn optimization back on during ordinary work.
 
 Turn it back on only when the owner says they can pay, or says something like “I have money now, optimize the images.” Then set `images.unoptimized` to `false` or delete that `images` block, keep `next/image`, redeploy, and update this section. Do not do that step until they ask.
