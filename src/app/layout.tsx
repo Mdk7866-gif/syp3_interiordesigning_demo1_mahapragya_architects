@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s · Mahapragya Architects",
   },
   description:
-    "Demo interior design studio. Browse sample residential projects by Mahapragya Architects.",
+    "An interior design website demo featuring fictional spaces and AI-generated visualizations.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

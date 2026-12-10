@@ -6,7 +6,7 @@
 
 Context file for this website. Read this at the start of a new chat before changing the site.
 
-This is a frontend-only demo for an interior design studio. It is not the studio’s finished marketing site. Project photographs are stand-in images. Copy on Services and About is dummy copy.
+This is a frontend-only website demo for an interior design studio. The portfolio presents seven fictional concepts with original text and AI-generated visualizations; none are completed commissions. Services and About are illustrative.
 
 ## Stack
 
@@ -38,8 +38,8 @@ To find the current deployment URL later, run `vercel ls` from this project dire
 | `/` | `src/app/page.tsx` | Redirects to `/projects` |
 | `/projects` | `src/app/projects/page.tsx` | Project grid. One card per entry in `projects` |
 | `/projects/[slug]` | `src/app/projects/[slug]/page.tsx` | Project title, short note, and every photo. Unknown slugs call `notFound()`. On phones each photo keeps its own shape. From `md` up, photos sit in an even two-column 4:3 grid |
-| `/services` | `src/app/services/page.tsx` | Dummy services |
-| `/about` | `src/app/about/page.tsx` | Dummy studio story and visit details |
+| `/services` | `src/app/services/page.tsx` | Examples of how a studio can describe its services |
+| `/about` | `src/app/about/page.tsx` | Fictional studio story and example visit details |
 | Not found | `src/app/not-found.tsx` | Missing pages |
 
 `generateStaticParams` in the project page lists every slug. The page awaits `params` inside `<Suspense>` because Cache Components is enabled. Do not call `new Date()` or other unstable values during render.
@@ -75,17 +75,17 @@ All project content lives in `src/data/projects.ts`. Add a new project there. Th
 
 | Slug | Name | Photos folder |
 | --- | --- | --- |
-| `a-restrained-retreat` | A Restrained Retreat | `public/a-restrained-retreat/` |
-| `silver-lining-mansion` | Silver Lining Mansion | `public/silver-lining-mansion/` |
-| `hi-tech` | Hi-Tech | `public/hi-tech/` |
-| `abhishek-agarwal` | Residence 171 | `public/abhishek-agarwal/` |
-| `manor-house` | Manor House | `public/manor-house/` |
-| `casa-opulence` | Casa Opulence | `public/casa-opulence/` |
-| `parkview` | Parkview | `public/parkview/` |
+| `a-restrained-retreat` | Stillwood Apartment | `public/a-restrained-retreat/` |
+| `courtyard-house` | Courtyard House | `public/courtyard-house/` |
+| `monsoon-workshop` | Monsoon Workshop | `public/monsoon-workshop/` |
+| `indigo-flat` | Indigo Flat | `public/indigo-flat/` |
+| `brick-and-bloom` | Brick & Bloom | `public/brick-and-bloom/` |
+| `afterglow-penthouse` | Afterglow Penthouse | `public/afterglow-penthouse/` |
+| `canopy-library` | Canopy Library | `public/canopy-library/` |
 
 Images are WebP. Each record stores `src`, `alt`, `width`, and `height`. `src/components/photo.tsx` still uses `next/image`. It reserves that box before the file arrives, shows a spinner until the image loads, and lazy-loads every photo except the first ones on screen. It does not send photos through Vercel’s optimizer. See **Images and Vercel**. Project cards stay 4:3. Detail photos keep their own shape on phones and crop to an even 4:3 grid from `md`. The first image is the card cover. On the detail page it is the first photo, not a wider hero.
 
-These photographs were saved from Designer's Circle portfolio pages for the demo only. Do not describe them as Mahapragya Architects’ own completed work.
+The seven galleries contain 30 compressed 1152×864 WebPs generated with Grok Imagine from text briefs. Stillwood Apartment has six views and preserves its original URL; the six other concepts use new slugs and four distinct views each. Project copy and dimensions are fictional. The previously scraped portfolio images were removed from `public/` and are no longer referenced. Some generated images carry a small Grok watermark. Do not describe these concepts as completed work.
 
 `public/` also still has the unused Create Next App files `file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, and `window.svg`.
 
@@ -110,7 +110,7 @@ somecontextaboutnextjs.md  general preferences for this user’s Next.js sites. 
 
 This is on purpose. The free Vercel plan’s image-optimization quota was used up, and deployed photos stopped loading. The owner cannot pay for Vercel image optimization yet. Leaving optimization off may use more bandwidth because phones download the full WebP, and that is accepted for this demo.
 
-All 142 WebP files in `public/` were re-encoded to about 25% of their previous file sizes (roughly 75% smaller) to reduce download size. They keep their dimensions, but the very low encoder quality settings can visibly reduce image quality. The original files were replaced; no original backups are kept in this repository.
+The generated project images are encoded as compressed WebP before they are added to `public/`. Keep new assets in the matching project folder, use descriptive filenames and alt text, and verify the dimensions in `src/data/projects.ts` against the encoded files.
 
 Do not remove `images.unoptimized` or turn optimization back on during ordinary work.
 

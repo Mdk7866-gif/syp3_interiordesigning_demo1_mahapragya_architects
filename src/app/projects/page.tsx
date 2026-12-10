@@ -5,7 +5,7 @@ import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Residential interior projects by Mahapragya Architects.",
+  description: "A demo portfolio of fictional residential, workplace, and community interiors with AI-generated visuals.",
 };
 
 export default function ProjectsPage() {
@@ -16,7 +16,7 @@ export default function ProjectsPage() {
         Projects
       </h1>
       <p className="mt-4 max-w-xl text-base leading-7 text-muted">
-        Homes and one office. Open a project for a short note and the full set of photographs.
+        Explore fictional interiors for homes, a workplace, and a community library. The images are AI-generated and do not show completed commissions.
       </p>
       <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
         {projects.map((project, index) => {

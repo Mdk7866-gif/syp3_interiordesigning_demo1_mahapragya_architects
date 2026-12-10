@@ -72,6 +72,7 @@ async function ProjectContent({
       </h1>
       <p className="mt-4 text-sm text-muted">{project.size}</p>
       <p className="mt-6 max-w-2xl text-base leading-7 text-foreground">{project.description}</p>
+      <p className="mt-3 text-sm text-muted">Fictional design concept · AI-generated visuals</p>
       <ul className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
         {project.images.map((image, index) => (
           <li key={image.src} className="overflow-hidden bg-paper">

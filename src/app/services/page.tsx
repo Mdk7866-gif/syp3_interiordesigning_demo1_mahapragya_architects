@@ -4,25 +4,25 @@ import { studio } from "@/data/studio";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Interior design, space planning, and turnkey work by Mahapragya Architects.",
+  description: "Sample interior design, space planning, and renovation services for a fictional studio.",
 };
 
 const services = [
   {
     title: "Interior design",
-    text: "Room-by-room design for apartments and houses, from the first layout to finishes, furniture, and lighting.",
+    text: "Set a direction for the room with a material palette, furniture layouts, and lighting that suits everyday routines.",
   },
   {
     title: "Space planning",
-    text: "Plans that fit how a family actually lives: storage, circulation, kitchens, and quiet rooms placed where they work.",
+    text: "Test different layouts before settling on where to put storage, how people move through the space, and which rooms need privacy.",
   },
   {
     title: "Turnkey execution",
-    text: "A single team to carry the design through site work, so drawings, materials, and the finished rooms stay aligned.",
+    text: "Plan the handoff from drawings to site work, with finish schedules and checkpoints for reviewing details before installation.",
   },
   {
     title: "Renovation",
-    text: "Updates to existing homes that keep what still works and replace what does not, without starting from an empty plot.",
+    text: "Decide what can be kept, repaired, or reused before specifying new work for an existing home.",
   },
 ];
 
@@ -32,8 +32,8 @@ export default function ServicesPage() {
       <p className="text-xs tracking-[0.22em] text-muted uppercase">Studio</p>
       <h1 className="mt-3 font-serif text-4xl tracking-tight text-foreground sm:text-5xl">Services</h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-        Mahapragya Architects designs and delivers interiors for homes and small workplaces in Pune.
-        The notes below are sample copy for this demo.
+        These examples show how a studio might explain its services to someone planning a home
+        renovation or fitting out a small workplace. They are part of the website demo, not an offer of services.
       </p>
       <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {services.map((service) => (

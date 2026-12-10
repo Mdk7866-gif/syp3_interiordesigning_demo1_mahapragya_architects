@@ -6,7 +6,7 @@ import { studio } from "@/data/studio";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Mahapragya Architects, an interior studio in Pune.",
+  description: "About the fictional Pune interior studio featured in the Mahapragya Architects demo.",
 };
 
 export default function AboutPage() {
@@ -20,42 +20,37 @@ export default function AboutPage() {
         <figure>
           <Photo
             src="/founder-arvind-kulkarni.webp"
-            alt="Arvind Kulkarni, founder of Mahapragya Architects, in the Pune studio"
+            alt="Generated portrait of fictional studio founder Arvind Kulkarni"
             width={780}
             height={1108}
             priority
             sizes="(min-width: 1024px) 300px, (min-width: 640px) 240px, 100vw"
           />
-          <figcaption className="mt-3 text-sm text-muted">Arvind Kulkarni, Founder</figcaption>
+          <figcaption className="mt-3 text-sm text-muted">Arvind Kulkarni, fictional founder</figcaption>
         </figure>
         <div className="max-w-2xl space-y-5 text-base leading-7 text-foreground">
           <h2 className="font-serif text-3xl tracking-tight sm:text-4xl">Arvind Kulkarni</h2>
           <p>
-            Arvind Kulkarni founded Mahapragya Architects in Pune after nearly thirty years in
-            practice. He studied architecture in the city, spent his early years on housing and
-            small civic buildings, and later turned fully to interiors for families.
+            In this demo, Arvind Kulkarni leads a small Pune studio that begins each brief by
+            asking how people use the space. That might mean making room for two people to cook
+            together or finding a quieter corner for focused work.
           </p>
           <p>
-            He still joins the first meeting with a client and reviews every drawing before it
-            leaves the studio. The work he stands behind is quiet: durable materials, clear plans,
-            and rooms shaped around how people actually live.
+            The concepts consider where daylight falls, what gets used every day, and which
+            materials can stand up to that use. Arvind’s biography and portrait are fictional.
           </p>
         </div>
       </section>
       <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_0.8fr]">
         <div className="max-w-2xl space-y-5 text-base leading-7 text-foreground">
           <p>
-            Mahapragya Architects is a demo studio site. The practice in this copy designs homes
-            for families who want rooms that feel settled: clear plans, durable materials, and
-            light that does most of the work.
+            Mahapragya Architects is a website demo for an interior design practice. The portfolio
+            uses fictional briefs to show how the site can present work across homes, workplaces,
+            and shared spaces.
           </p>
           <p>
-            Projects on this site are sample photographs used to show the layout. They are not
-            completed Mahapragya jobs. Names, sizes, and short notes are placeholders so the
-            pages can be reviewed before real work is added.
-          </p>
-          <p>
-            The studio is open {studio.hours}. Visits are by appointment at the Shivajinagar office.
+            The gallery images are AI-generated visualizations, not photographs of completed
+            commissions. The visit details below illustrate the contact section.
           </p>
         </div>
         <aside className="border border-line bg-paper p-6">
