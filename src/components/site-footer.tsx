@@ -17,30 +17,26 @@ export function SiteFooter() {
   const hideVisit = usePathname() === "/testimonial";
 
   return (
-    <footer className="mt-16 bg-[#241e1a] text-[#f4f0ea]">
-      <div
-        className={`mx-auto grid w-full max-w-6xl gap-10 px-5 pt-12 pb-28 sm:grid-cols-2 ${
-          hideVisit ? "" : "lg:grid-cols-[1.3fr_1fr_0.8fr]"
-        }`}
-      >
-        <div>
-          <Logo tone="light" />
-          <p className="mt-5 max-w-sm text-sm leading-6 text-[#cbbfb2]">
+    <footer className="mt-8 bg-[#241e1a] text-[#f4f0ea] sm:mt-12">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 pt-6 md:flex-row md:gap-8 md:pt-8">
+        <div className="min-w-0 flex-1">
+          <Logo tone="light" compact />
+          <p className="mt-3 max-w-sm text-sm leading-6 text-[#cbbfb2]">
             Interior architecture for homes and workspaces in Pune.
           </p>
         </div>
         {hideVisit ? null : (
-          <div>
+          <div className="min-w-0 flex-1">
             <h2 className="text-xs tracking-[0.22em] text-[#d7b89a] uppercase">Visit</h2>
-            <address className="mt-4 text-sm leading-6 text-[#f4f0ea] not-italic">
+            <address className="mt-2 text-sm leading-6 text-[#f4f0ea] not-italic">
               {studio.address}
             </address>
-            <p className="mt-3 text-sm leading-6 text-[#cbbfb2]">{studio.hours}</p>
+            <p className="mt-2 text-sm leading-6 text-[#cbbfb2]">{studio.hours}</p>
           </div>
         )}
-        <div>
+        <div className="min-w-0 flex-1">
           <h2 className="text-xs tracking-[0.22em] text-[#d7b89a] uppercase">Contact</h2>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-2 space-y-1 text-sm">
             <li>
               <a href={`tel:${studio.phoneTel}`} className="text-[#f4f0ea]">
                 {studio.phoneDisplay}
@@ -52,10 +48,10 @@ export function SiteFooter() {
               </a>
             </li>
           </ul>
-          <div className="mt-6">
+          <div className="mt-3">
             <StudioSocials variant="icons" />
           </div>
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
             {links.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="text-sm text-[#cbbfb2]">
@@ -65,14 +61,14 @@ export function SiteFooter() {
             ))}
           </ul>
         </div>
-        {hideVisit ? null : (
-          <div className="overflow-hidden border border-white/10 sm:col-span-2 lg:col-span-3">
-            <StudioMap className="h-56 w-full grayscale sm:h-64" />
-          </div>
-        )}
       </div>
+      {!hideVisit && (
+        <div className="mx-auto mt-5 w-full max-w-6xl px-5 pb-3">
+          <StudioMap />
+        </div>
+      )}
       <div className="border-t border-white/10">
-        <p className="mx-auto w-full max-w-6xl px-5 py-4 text-xs tracking-wide text-[#cbbfb2]">
+        <p className="mx-auto w-full max-w-6xl py-3 pr-16 pl-14 text-xs tracking-wide text-[#cbbfb2] sm:px-5 sm:py-3.5">
           © 2026 Mahapragya Architects
         </p>
       </div>

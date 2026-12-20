@@ -52,7 +52,7 @@ To find the current deployment URL later, run `vercel ls` from this project dire
 - `src/app/layout.tsx` wraps every page with the header, footer, and floating contact icons.
 - `src/components/site-header.tsx` is a client component. Desktop shows Projects, Services, Testimonials, and About. Below `md`, those links sit behind a hamburger. The menu closes when the route changes.
 - `src/components/logo.tsx` is the SVG monogram used in the header and footer. `tone="light"` is for the dark footer.
-- `src/components/site-footer.tsx` is a client component and a dark band (`#241e1a`) so it does not blend into the page. On every route except `/testimonial` it includes address, hours, phone, email, brand social icons, and a map. On `/testimonial` the Visit column and map are hidden; phone, email, and social icons stay. This project uses `site-header.tsx` and `site-footer.tsx`, not `Navbar.tsx` and `Footer.tsx`.
+- `src/components/site-footer.tsx` is a client component and a dark band (`#241e1a`) so it does not blend into the page. On every route except `/testimonial` it includes address, hours, phone, email, brand social icons, and a map. On `/testimonial` the Visit column and map are hidden; phone, email, and social icons stay. Footer details stack on phones and use flex columns on desktop. `src/components/studio-map.tsx` renders a full-width static WebP preview of Senapati Bapat Road, Pune, drawn from OpenStreetMap data with visible attribution. The optimised asset is `public/images/maps/senapati-bapat-road-pune.webp`. The preview links to Google Maps; there is no iframe or third-party map request before clicking. This project uses `site-header.tsx` and `site-footer.tsx`, not `Navbar.tsx` and `Footer.tsx`.
 - Social marks live in `src/components/social_media_icon/` (`instagram.tsx`, `facebook.tsx`, `linkedin.tsx`). `src/components/studio-socials.tsx` imports them. The footer shows icons only. About does not list social handles.
 - `src/components/FloatingContact.tsx` uses the mehendi demo’s icon-only layout: [Interior Design magazine on Instagram](https://www.instagram.com/interiordesignmag) at bottom left, WhatsApp and Call at bottom right. `src/components/whatsapp-button.tsx` still picks a pre-filled chat message based on the current page.
 - `src/app/favicon.ico` is the same monogram, dark square with a cream M.
@@ -69,7 +69,7 @@ Kept in `src/data/studio.ts` so the footer, About, Services, and WhatsApp button
 - Instagram: @mahapragya.architects
 - Facebook: facebook.com/mahapragyaarchitects
 - LinkedIn: linkedin.com/company/mahapragya-architects
-- A Google Map of the Pune address is on the footer except on `/testimonial`. About has no map and no Visit section.
+- The footer links to the Pune location in Google Maps except on `/testimonial`. The About page content has no map or Visit section.
 - Founder on the About page: Arvind Kulkarni. His portrait is `public/founder-arvind-kulkarni.webp`. The page does not call him fictional.
 
 ## Projects
