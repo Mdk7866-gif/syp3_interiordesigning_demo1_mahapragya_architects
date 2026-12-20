@@ -8,7 +8,7 @@ Context file for this website. Read this at the start of a new chat before chang
 
 This is a frontend-only website for an interior design studio. Public pages present Mahapragya Architects as a working Pune practice. Do not add “AI-generated”, “fictional”, “demo”, or “sample” disclaimers to page copy, metadata, alt text, or dialogs.
 
-For agents only: the seven galleries and the founder portrait are generated images, not photographs of completed commissions or a real person. Some images still carry a small Grok watermark. Do not mention that on the site.
+For agents only: the seven galleries, the founder portrait, and the ten testimonial portraits are generated images, not photographs of completed commissions or real people. Some images still carry a small Grok watermark. Do not mention that on the site.
 
 ## Stack
 
@@ -41,7 +41,7 @@ To find the current deployment URL later, run `vercel ls` from this project dire
 | `/projects` | `src/app/projects/page.tsx` | Project grid. One card per entry in `projects` |
 | `/projects/[slug]` | `src/app/projects/[slug]/page.tsx` | Project title, short note, and every photo. Unknown slugs call `notFound()`. On phones each photo keeps its own shape. From `md` up, photos sit in an even two-column 4:3 grid |
 | `/services` | `src/app/services/page.tsx` | Interior design, space planning, turnkey execution, and renovation |
-| `/testimonial` | `src/app/testimonial/page.tsx` | Ten client stills. Each card shows a name only. A centered play icon opens a short “video not available” notice that does not say demo. The footer on this route hides Visit and the map |
+| `/testimonial` | `src/app/testimonial/page.tsx` | Ten written client notes. Each card shows a portrait, a name, a Pune neighbourhood, and a short quote. No video, and no AI, fictional, demo, or sample wording. The footer on this route hides Visit and the map |
 | `/about` | `src/app/about/page.tsx` | Studio story and founder. No visit block and no map |
 | Not found | `src/app/not-found.tsx` | Missing pages |
 
@@ -101,10 +101,10 @@ src/components/          header, footer, logo, photo frame, WhatsApp button, soc
 src/components/photo.tsx reserves image space, shows a loading spinner, and lazy-loads off-screen photos
 src/components/social_media_icon/  Instagram, Facebook, and LinkedIn SVG marks
 src/data/projects.ts     project list and image metadata
-src/data/testimonials.ts  testimonial names and image filenames
+src/data/testimonials.ts  testimonial names, neighbourhoods, quotes, and image filenames
 src/data/studio.ts       address, hours, phone, email, WhatsApp link, social URLs, map
 public/<project-slug>/   WebP photographs for that project
-public/images/testimonials/  WebP stills; no video files. Cards must not say “demo video still”
+public/images/testimonials/  square WebP portraits; no video files. Cards must not say the portraits are generated
 public/founder-arvind-kulkarni.webp  Portrait used on the About page
 somecontextaboutnextjs.md  general preferences for this user’s Next.js sites. Read it with this README. This README wins when they disagree about this project.
 ```
