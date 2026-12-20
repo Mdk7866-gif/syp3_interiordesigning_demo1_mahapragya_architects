@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import { Photo } from "@/components/photo";
-import { StudioMap } from "@/components/studio-map";
-import { StudioSocials } from "@/components/studio-socials";
-import { studio } from "@/data/studio";
 
 export const metadata: Metadata = {
   title: "About",
@@ -41,53 +38,16 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
-      <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_0.8fr]">
-        <div className="max-w-2xl space-y-5 text-base leading-7 text-foreground">
-          <p>
-            Mahapragya Architects designs homes, workplaces, and shared spaces in and around Pune.
-            Each project starts with the room as it is lived in, then settles light, layout, and
-            materials around that.
-          </p>
-          <p>
-            The studio works with homeowners and small teams who want interiors that stay calm in
-            daily use, not only on the day they are photographed.
-          </p>
-        </div>
-        <aside className="border border-line bg-paper p-6">
-          <h2 className="font-serif text-3xl text-foreground">Visit</h2>
-          <address className="mt-4 text-sm leading-6 text-foreground not-italic">{studio.address}</address>
-          <dl className="mt-6 space-y-4 text-sm">
-            <div>
-              <dt className="text-xs tracking-[0.18em] text-muted uppercase">Hours</dt>
-              <dd className="mt-1 text-foreground">{studio.hours}</dd>
-            </div>
-            <div>
-              <dt className="text-xs tracking-[0.18em] text-muted uppercase">Phone</dt>
-              <dd className="mt-1">
-                <a href={`tel:${studio.phoneTel}`} className="text-foreground underline">
-                  {studio.phoneDisplay}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs tracking-[0.18em] text-muted uppercase">Email</dt>
-              <dd className="mt-1">
-                <a href={`mailto:${studio.email}`} className="break-all text-foreground underline">
-                  {studio.email}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs tracking-[0.18em] text-muted uppercase">Social</dt>
-              <dd className="mt-2">
-                <StudioSocials />
-              </dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-      <div className="mt-10 overflow-hidden border border-line">
-        <StudioMap className="h-72 w-full sm:h-96" />
+      <div className="mt-12 max-w-2xl space-y-5 text-base leading-7 text-foreground">
+        <p>
+          Mahapragya Architects designs homes, workplaces, and shared spaces in and around Pune.
+          Each project starts with the room as it is lived in, then settles light, layout, and
+          materials around that.
+        </p>
+        <p>
+          The studio works with homeowners and small teams who want interiors that stay calm in
+          daily use, not only on the day they are photographed.
+        </p>
       </div>
     </div>
   );

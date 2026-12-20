@@ -42,7 +42,7 @@ To find the current deployment URL later, run `vercel ls` from this project dire
 | `/projects/[slug]` | `src/app/projects/[slug]/page.tsx` | Project title, short note, and every photo. Unknown slugs call `notFound()`. On phones each photo keeps its own shape. From `md` up, photos sit in an even two-column 4:3 grid |
 | `/services` | `src/app/services/page.tsx` | Interior design, space planning, turnkey execution, and renovation |
 | `/testimonial` | `src/app/testimonial/page.tsx` | Ten client stills. Each card shows a name only. A centered play icon opens a short “video not available” notice that does not say demo. The footer on this route hides Visit and the map |
-| `/about` | `src/app/about/page.tsx` | Studio story, founder, visit details, and map |
+| `/about` | `src/app/about/page.tsx` | Studio story and founder. No visit block and no map |
 | Not found | `src/app/not-found.tsx` | Missing pages |
 
 `generateStaticParams` in the project page lists every slug. The page awaits `params` inside `<Suspense>` because Cache Components is enabled. Do not call `new Date()` or other unstable values during render.
@@ -53,7 +53,7 @@ To find the current deployment URL later, run `vercel ls` from this project dire
 - `src/components/site-header.tsx` is a client component. Desktop shows Projects, Services, Testimonials, and About. Below `md`, those links sit behind a hamburger. The menu closes when the route changes.
 - `src/components/logo.tsx` is the SVG monogram used in the header and footer. `tone="light"` is for the dark footer.
 - `src/components/site-footer.tsx` is a client component and a dark band (`#241e1a`) so it does not blend into the page. On every route except `/testimonial` it includes address, hours, phone, email, brand social icons, and a map. On `/testimonial` the Visit column and map are hidden; phone, email, and social icons stay. This project uses `site-header.tsx` and `site-footer.tsx`, not `Navbar.tsx` and `Footer.tsx`.
-- Social marks live in `src/components/social_media_icon/` (`instagram.tsx`, `facebook.tsx`, `linkedin.tsx`). `src/components/studio-socials.tsx` imports them. The footer shows icons only. About shows each icon with its handle.
+- Social marks live in `src/components/social_media_icon/` (`instagram.tsx`, `facebook.tsx`, `linkedin.tsx`). `src/components/studio-socials.tsx` imports them. The footer shows icons only. About does not list social handles.
 - `src/components/FloatingContact.tsx` uses the mehendi demo’s icon-only layout: [Interior Design magazine on Instagram](https://www.instagram.com/interiordesignmag) at bottom left, WhatsApp and Call at bottom right. `src/components/whatsapp-button.tsx` still picks a pre-filled chat message based on the current page.
 - `src/app/favicon.ico` is the same monogram, dark square with a cream M.
 - `src/app/globals.css` holds the warm page colors: background `#f4f0ea`, ink `#1c1916`, accent `#6e4b34`. Fonts are Outfit and Cormorant Garamond, loaded in the root layout.
@@ -69,7 +69,7 @@ Kept in `src/data/studio.ts` so the footer, About, Services, and WhatsApp button
 - Instagram: @mahapragya.architects
 - Facebook: facebook.com/mahapragyaarchitects
 - LinkedIn: linkedin.com/company/mahapragya-architects
-- A Google Map of the Pune address is on the About page, and on the footer except on `/testimonial`.
+- A Google Map of the Pune address is on the footer except on `/testimonial`. About has no map and no Visit section.
 - Founder on the About page: Arvind Kulkarni. His portrait is `public/founder-arvind-kulkarni.webp`. The page does not call him fictional.
 
 ## Projects
