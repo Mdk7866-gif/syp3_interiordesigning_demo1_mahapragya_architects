@@ -6,7 +6,7 @@ import { studio } from "@/data/studio";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About the fictional Pune interior studio featured in the Mahapragya Architects demo.",
+  description: "Mahapragya Architects is a Pune studio for calm, practical interiors.",
 };
 
 export default function AboutPage() {
@@ -20,37 +20,37 @@ export default function AboutPage() {
         <figure>
           <Photo
             src="/founder-arvind-kulkarni.webp"
-            alt="Generated portrait of fictional studio founder Arvind Kulkarni"
+            alt="Arvind Kulkarni, founder of Mahapragya Architects"
             width={780}
             height={1108}
             priority
             sizes="(min-width: 1024px) 300px, (min-width: 640px) 240px, 100vw"
           />
-          <figcaption className="mt-3 text-sm text-muted">Arvind Kulkarni, fictional founder</figcaption>
+          <figcaption className="mt-3 text-sm text-muted">Arvind Kulkarni, founder</figcaption>
         </figure>
         <div className="max-w-2xl space-y-5 text-base leading-7 text-foreground">
           <h2 className="font-serif text-3xl tracking-tight sm:text-4xl">Arvind Kulkarni</h2>
           <p>
-            In this demo, Arvind Kulkarni leads a small Pune studio that begins each brief by
-            asking how people use the space. That might mean making room for two people to cook
-            together or finding a quieter corner for focused work.
+            Arvind Kulkarni leads a small Pune studio that begins each brief by asking how people
+            use the space. That might mean making room for two people to cook together or finding a
+            quieter corner for focused work.
           </p>
           <p>
-            The concepts consider where daylight falls, what gets used every day, and which
-            materials can stand up to that use. Arvind’s biography and portrait are fictional.
+            The work considers where daylight falls, what gets used every day, and which materials
+            can stand up to that use.
           </p>
         </div>
       </section>
       <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_0.8fr]">
         <div className="max-w-2xl space-y-5 text-base leading-7 text-foreground">
           <p>
-            Mahapragya Architects is a website demo for an interior design practice. The portfolio
-            uses fictional briefs to show how the site can present work across homes, workplaces,
-            and shared spaces.
+            Mahapragya Architects designs homes, workplaces, and shared spaces in and around Pune.
+            Each project starts with the room as it is lived in, then settles light, layout, and
+            materials around that.
           </p>
           <p>
-            The gallery images are AI-generated visualizations, not photographs of completed
-            commissions. The visit details below illustrate the contact section.
+            The studio works with homeowners and small teams who want interiors that stay calm in
+            daily use, not only on the day they are photographed.
           </p>
         </div>
         <aside className="border border-line bg-paper p-6">

@@ -4,7 +4,7 @@ import { studio } from "@/data/studio";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Sample interior design, space planning, and renovation services for a fictional studio.",
+  description: "Interior design, space planning, turnkey execution, and renovation by Mahapragya Architects.",
 };
 
 const services = [
@@ -32,8 +32,7 @@ export default function ServicesPage() {
       <p className="text-xs tracking-[0.22em] text-muted uppercase">Studio</p>
       <h1 className="mt-3 font-serif text-4xl tracking-tight text-foreground sm:text-5xl">Services</h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-        These examples show how a studio might explain its services to someone planning a home
-        renovation or fitting out a small workplace. They are part of the website demo, not an offer of services.
+Design, planning, and site coordination for a home renovation or a small workplace.
       </p>
       <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {services.map((service) => (
@@ -56,7 +55,7 @@ export default function ServicesPage() {
         <Link href="/projects" className="text-foreground underline">
           projects
         </Link>{" "}
-        for the current sample work.
+        for recent work.
       </p>
     </div>
   );

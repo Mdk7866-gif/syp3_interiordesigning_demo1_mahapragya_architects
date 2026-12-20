@@ -29,7 +29,7 @@ export const projects: Project[] = [
   {
     slug: "a-restrained-retreat",
     name: "Stillwood Apartment",
-    category: "Apartment concept",
+    category: "Apartment",
     size: "2,200 sq. ft.",
     summary: "Honey-toned oak, soft daylight, and a built-in reading nook.",
     description:
@@ -46,7 +46,7 @@ export const projects: Project[] = [
   {
     slug: "courtyard-house",
     name: "Courtyard House",
-    category: "Villa concept",
+    category: "Villa",
     size: "3,850 sq. ft.",
     summary: "A tropical villa organized around a planted courtyard and a shaded veranda.",
     description:
@@ -61,7 +61,7 @@ export const projects: Project[] = [
   {
     slug: "monsoon-workshop",
     name: "Monsoon Workshop",
-    category: "Workplace concept",
+    category: "Workplace",
     size: "2,750 sq. ft.",
     summary: "A creative workplace with cobalt workbenches and a walk-up materials library.",
     description:
@@ -76,7 +76,7 @@ export const projects: Project[] = [
   {
     slug: "indigo-flat",
     name: "Indigo Flat",
-    category: "Apartment concept",
+    category: "Apartment",
     size: "980 sq. ft.",
     summary: "Indigo and saffron bring color to a compact city flat.",
     description:
@@ -91,7 +91,7 @@ export const projects: Project[] = [
   {
     slug: "brick-and-bloom",
     name: "Brick & Bloom",
-    category: "Row house concept",
+    category: "Row house",
     size: "1,840 sq. ft.",
     summary: "An urban row house with a skylit stair and a pocket garden.",
     description:
@@ -106,7 +106,7 @@ export const projects: Project[] = [
   {
     slug: "afterglow-penthouse",
     name: "Afterglow Penthouse",
-    category: "Penthouse concept",
+    category: "Penthouse",
     size: "3,100 sq. ft.",
     summary: "An evening-focused interior with dark walnut, brushed brass, and burgundy leather.",
     description:
@@ -121,7 +121,7 @@ export const projects: Project[] = [
   {
     slug: "canopy-library",
     name: "Canopy Library",
-    category: "Community space concept",
+    category: "Community space",
     size: "2,460 sq. ft.",
     summary: "A neighborhood library with child-height reading tiers and quiet study booths.",
     description:

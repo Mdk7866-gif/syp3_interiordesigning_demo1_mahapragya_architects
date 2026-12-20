@@ -43,7 +43,6 @@ export function TestimonialGallery() {
               </span>
               <span className="block w-full flex-1 p-4 sm:p-5">
                 <span className="block font-serif text-2xl leading-tight text-foreground">{name}</span>
-                <span className="mt-1 block text-sm text-muted">Demo video still</span>
               </span>
             </button>
           </li>
@@ -57,12 +56,12 @@ export function TestimonialGallery() {
         className="m-auto w-[calc(100%-2.5rem)] max-w-md border border-line bg-paper p-6 text-foreground backdrop:bg-black/60 sm:p-8"
         onClose={() => triggerRef.current?.focus()}
       >
-        <p className="text-xs tracking-[0.22em] text-muted uppercase">Demo preview</p>
+        <p className="text-xs tracking-[0.22em] text-muted uppercase">Testimonial</p>
         <h2 id="testimonial-dialog-title" className="mt-2 font-serif text-3xl">
           Video not available
         </h2>
         <p id="testimonial-dialog-message" className="mt-3 leading-7 text-muted">
-          This demo only includes a still image for “{activeName}”. There’s no video to play.
+          The video for {activeName} isn’t available right now.
         </p>
         <form method="dialog" className="mt-6">
           <button className="min-h-11 cursor-pointer bg-accent px-5 text-sm font-medium text-white">

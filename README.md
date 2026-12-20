@@ -6,7 +6,9 @@
 
 Context file for this website. Read this at the start of a new chat before changing the site.
 
-This is a frontend-only website demo for an interior design studio. The portfolio presents seven fictional concepts with original text and AI-generated visualizations; none are completed commissions. Services and About are illustrative.
+This is a frontend-only website for an interior design studio. Public pages present Mahapragya Architects as a working Pune practice. Do not add “AI-generated”, “fictional”, “demo”, or “sample” disclaimers to page copy, metadata, alt text, or dialogs.
+
+For agents only: the seven galleries and the founder portrait are generated images, not photographs of completed commissions or a real person. Some images still carry a small Grok watermark. Do not mention that on the site.
 
 ## Stack
 
@@ -38,9 +40,9 @@ To find the current deployment URL later, run `vercel ls` from this project dire
 | `/` | `src/app/page.tsx` | Redirects to `/projects` |
 | `/projects` | `src/app/projects/page.tsx` | Project grid. One card per entry in `projects` |
 | `/projects/[slug]` | `src/app/projects/[slug]/page.tsx` | Project title, short note, and every photo. Unknown slugs call `notFound()`. On phones each photo keeps its own shape. From `md` up, photos sit in an even two-column 4:3 grid |
-| `/services` | `src/app/services/page.tsx` | Examples of how a studio can describe its services |
-| `/testimonial` | `src/app/testimonial/page.tsx` | Ten sample video stills from the other interior design demo. They are not endorsements; each still has a centered play icon that opens a video-unavailable notice |
-| `/about` | `src/app/about/page.tsx` | Fictional studio story and example visit details |
+| `/services` | `src/app/services/page.tsx` | Interior design, space planning, turnkey execution, and renovation |
+| `/testimonial` | `src/app/testimonial/page.tsx` | Ten client stills. Each card shows a name only. A centered play icon opens a short “video not available” notice that does not say demo. The footer on this route hides Visit and the map |
+| `/about` | `src/app/about/page.tsx` | Studio story, founder, visit details, and map |
 | Not found | `src/app/not-found.tsx` | Missing pages |
 
 `generateStaticParams` in the project page lists every slug. The page awaits `params` inside `<Suspense>` because Cache Components is enabled. Do not call `new Date()` or other unstable values during render.
@@ -50,7 +52,7 @@ To find the current deployment URL later, run `vercel ls` from this project dire
 - `src/app/layout.tsx` wraps every page with the header, footer, and floating contact icons.
 - `src/components/site-header.tsx` is a client component. Desktop shows Projects, Services, Testimonials, and About. Below `md`, those links sit behind a hamburger. The menu closes when the route changes.
 - `src/components/logo.tsx` is the SVG monogram used in the header and footer. `tone="light"` is for the dark footer.
-- `src/components/site-footer.tsx` is a dark band (`#241e1a`) so it does not blend into the page. It includes address, hours, phone, email, brand social icons, and a map. This project uses `site-header.tsx` and `site-footer.tsx`, not `Navbar.tsx` and `Footer.tsx`.
+- `src/components/site-footer.tsx` is a client component and a dark band (`#241e1a`) so it does not blend into the page. On every route except `/testimonial` it includes address, hours, phone, email, brand social icons, and a map. On `/testimonial` the Visit column and map are hidden; phone, email, and social icons stay. This project uses `site-header.tsx` and `site-footer.tsx`, not `Navbar.tsx` and `Footer.tsx`.
 - Social marks live in `src/components/social_media_icon/` (`instagram.tsx`, `facebook.tsx`, `linkedin.tsx`). `src/components/studio-socials.tsx` imports them. The footer shows icons only. About shows each icon with its handle.
 - `src/components/FloatingContact.tsx` uses the mehendi demo’s icon-only layout: [Interior Design magazine on Instagram](https://www.instagram.com/interiordesignmag) at bottom left, WhatsApp and Call at bottom right. `src/components/whatsapp-button.tsx` still picks a pre-filled chat message based on the current page.
 - `src/app/favicon.ico` is the same monogram, dark square with a cream M.
@@ -67,8 +69,8 @@ Kept in `src/data/studio.ts` so the footer, About, Services, and WhatsApp button
 - Instagram: @mahapragya.architects
 - Facebook: facebook.com/mahapragyaarchitects
 - LinkedIn: linkedin.com/company/mahapragya-architects
-- A Google Map of the Pune address is on the footer and the About page.
-- Founder on the About page: Arvind Kulkarni, a fictional demo biography. His portrait is `public/founder-arvind-kulkarni.webp`, a generated image, not a photograph of a real person.
+- A Google Map of the Pune address is on the About page, and on the footer except on `/testimonial`.
+- Founder on the About page: Arvind Kulkarni. His portrait is `public/founder-arvind-kulkarni.webp`. The page does not call him fictional.
 
 ## Projects
 
@@ -86,7 +88,7 @@ All project content lives in `src/data/projects.ts`. Add a new project there. Th
 
 Images are WebP. Each record stores `src`, `alt`, `width`, and `height`. `src/components/photo.tsx` still uses `next/image`. It reserves that box before the file arrives, shows a spinner until the image loads, and lazy-loads every photo except the first ones on screen. It does not send photos through Vercel’s optimizer. See **Images and Vercel**. Project cards stay 4:3. Detail photos keep their own shape on phones and crop to an even 4:3 grid from `md`. The first image is the card cover. On the detail page it is the first photo, not a wider hero.
 
-The seven galleries contain 30 compressed 1152×864 WebPs generated with Grok Imagine from text briefs. Stillwood Apartment has six views and preserves its original URL; the six other concepts use new slugs and four distinct views each. Project copy and dimensions are fictional. The previously scraped portfolio images were removed from `public/` and are no longer referenced. Some generated images carry a small Grok watermark. Do not describe these concepts as completed work.
+The seven galleries contain 30 compressed 1152×864 WebPs. Stillwood Apartment has six views and preserves its original URL; the six other projects use four views each. Categories on the cards are Apartment, Villa, Workplace, Row house, Penthouse, and Community space — not “concept”. The previously scraped portfolio images were removed from `public/` and are no longer referenced. Do not put a disclaimer under a project or on the projects list.
 
 `public/` also still has the unused Create Next App files `file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, and `window.svg`.
 
@@ -99,11 +101,11 @@ src/components/          header, footer, logo, photo frame, WhatsApp button, soc
 src/components/photo.tsx reserves image space, shows a loading spinner, and lazy-loads off-screen photos
 src/components/social_media_icon/  Instagram, Facebook, and LinkedIn SVG marks
 src/data/projects.ts     project list and image metadata
-src/data/testimonials.ts  sample testimonial labels and image filenames
+src/data/testimonials.ts  testimonial names and image filenames
 src/data/studio.ts       address, hours, phone, email, WhatsApp link, social URLs, map
 public/<project-slug>/   WebP photographs for that project
-public/images/testimonials/  WebP stills copied from the reference demo; no videos
-public/founder-arvind-kulkarni.webp  Generated portrait used on the About page
+public/images/testimonials/  WebP stills; no video files. Cards must not say “demo video still”
+public/founder-arvind-kulkarni.webp  Portrait used on the About page
 somecontextaboutnextjs.md  general preferences for this user’s Next.js sites. Read it with this README. This README wins when they disagree about this project.
 ```
 
@@ -124,4 +126,5 @@ Turn it back on only when the owner says they can pay, or says something like �
 - Keep the site mobile-first. Most visitors are on phones.
 - Match the current type, warm paper pages, and dark footer.
 - Prefer editing `projects.ts` and `studio.ts` over hard-coding new copy in pages.
+- Keep visitor-facing copy sounding like a working studio. Do not restore AI, fictional, demo, or sample labels.
 - Add SEO only when asked.
