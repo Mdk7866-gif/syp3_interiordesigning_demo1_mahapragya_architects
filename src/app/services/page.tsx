@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { studio } from "@/data/studio";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -32,7 +30,7 @@ export default function ServicesPage() {
       <p className="text-xs tracking-[0.22em] text-muted uppercase">Studio</p>
       <h1 className="mt-3 font-serif text-4xl tracking-tight text-foreground sm:text-5xl">Services</h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-Design, planning, and site coordination for a home renovation or a small workplace.
+        Design, planning, and site coordination for a home renovation or a small workplace.
       </p>
       <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {services.map((service) => (
@@ -42,21 +40,6 @@ Design, planning, and site coordination for a home renovation or a small workpla
           </li>
         ))}
       </ul>
-      <p className="mt-10 text-sm leading-6 text-muted">
-        Studio hours are {studio.hours}. Call{" "}
-        <a href={`tel:${studio.phoneTel}`} className="text-foreground underline">
-          {studio.phoneDisplay}
-        </a>{" "}
-        or write to{" "}
-        <a href={`mailto:${studio.email}`} className="text-foreground underline">
-          {studio.email}
-        </a>
-        . See{" "}
-        <Link href="/projects" className="text-foreground underline">
-          projects
-        </Link>{" "}
-        for recent work.
-      </p>
     </div>
   );
 }

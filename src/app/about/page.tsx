@@ -11,10 +11,13 @@ export default function AboutPage() {
     <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:py-14">
       <p className="text-xs tracking-[0.22em] text-muted uppercase">Studio</p>
       <h1 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight text-foreground sm:text-5xl">
-        A Pune studio for calm, practical interiors.
+        About Mahapragya Architects
       </h1>
+      <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
+        We’re an interior design studio in Pune working on home renovations and small workplaces.
+      </p>
       <section className="mt-10 grid grid-cols-1 items-start gap-8 sm:grid-cols-[240px_1fr] lg:grid-cols-[300px_1fr]">
-        <figure>
+        <div className="overflow-hidden border border-line bg-paper">
           <Photo
             src="/founder-arvind-kulkarni.webp"
             alt="Arvind Kulkarni, founder of Mahapragya Architects"
@@ -23,32 +26,37 @@ export default function AboutPage() {
             priority
             sizes="(min-width: 1024px) 300px, (min-width: 640px) 240px, 100vw"
           />
-          <figcaption className="mt-3 text-sm text-muted">Arvind Kulkarni, founder</figcaption>
-        </figure>
-        <div className="max-w-2xl space-y-5 text-base leading-7 text-foreground">
-          <h2 className="font-serif text-3xl tracking-tight sm:text-4xl">Arvind Kulkarni</h2>
-          <p>
-            Arvind Kulkarni leads a small Pune studio that begins each brief by asking how people
-            use the space. That might mean making room for two people to cook together or finding a
-            quieter corner for focused work.
+        </div>
+        <div className="max-w-2xl">
+          <p className="text-xs tracking-[0.18em] text-muted uppercase">Founder & Studio Lead</p>
+          <h2 className="mt-2 font-serif text-3xl tracking-tight sm:text-4xl">Arvind Kulkarni</h2>
+          <p className="mt-4 text-base leading-7 text-foreground">
+            Arvind leads the studio’s design work, from testing furniture layouts to choosing
+            finishes and reviewing details before installation.
           </p>
-          <p>
-            The work considers where daylight falls, what gets used every day, and which materials
-            can stand up to that use.
-          </p>
+          <div className="mt-7 border-t border-line pt-5">
+            <h3 className="font-serif text-2xl tracking-tight">Experience & Focus</h3>
+            <dl className="mt-3 grid gap-x-8 gap-y-4 text-sm leading-6 sm:grid-cols-2">
+              <div>
+                <dt className="font-medium">Project types</dt>
+                <dd className="mt-1 text-muted">Residential interiors, renovations, and small workplaces</dd>
+              </div>
+              <div>
+                <dt className="font-medium">Design and delivery</dt>
+                <dd className="mt-1 text-muted">Space planning, lighting and material selection, and site coordination</dd>
+              </div>
+            </dl>
+          </div>
+          <div className="mt-6 border-t border-line pt-5">
+            <h3 className="font-serif text-2xl tracking-tight">How the Studio Works</h3>
+            <p className="mt-3 text-base leading-7 text-foreground">
+              On a renovation, the first decision is what to keep. The studio checks where storage
+              falls short, how daylight moves through the rooms, and whether the existing layout can
+              work better before recommending new construction.
+            </p>
+          </div>
         </div>
       </section>
-      <div className="mt-12 max-w-2xl space-y-5 text-base leading-7 text-foreground">
-        <p>
-          Mahapragya Architects designs homes, workplaces, and shared spaces in and around Pune.
-          Each project starts with the room as it is lived in, then settles light, layout, and
-          materials around that.
-        </p>
-        <p>
-          The studio works with homeowners and small teams who want interiors that stay calm in
-          daily use, not only on the day they are photographed.
-        </p>
-      </div>
     </div>
   );
 }

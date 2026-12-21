@@ -16,7 +16,7 @@ export default function ProjectsPage() {
         Projects
       </h1>
       <p className="mt-4 max-w-xl text-base leading-7 text-muted">
-Homes, a workplace, and a community library, designed around daylight, daily use, and materials that can live with the room.
+        Interior projects for flats, houses, a design office, and a community library.
       </p>
       <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
         {projects.map((project, index) => {

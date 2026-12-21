@@ -38,11 +38,11 @@ To find the current deployment URL later, run `vercel ls` from this project dire
 | URL | File | What it is |
 | --- | --- | --- |
 | `/` | `src/app/page.tsx` | Redirects to `/projects` |
-| `/projects` | `src/app/projects/page.tsx` | Project grid. One card per entry in `projects` |
+| `/projects` | `src/app/projects/page.tsx` | Project grid with one card per entry in `projects` and plain-language project summaries |
 | `/projects/[slug]` | `src/app/projects/[slug]/page.tsx` | Project title, short note, and every photo. Unknown slugs call `notFound()`. On phones each photo keeps its own shape. From `md` up, photos sit in an even two-column 4:3 grid |
-| `/services` | `src/app/services/page.tsx` | Interior design, space planning, turnkey execution, and renovation |
-| `/testimonial` | `src/app/testimonial/page.tsx` | Ten written client notes. Each card shows a portrait, a name, a Pune neighbourhood, and a short quote. No video, and no AI, fictional, demo, or sample wording. The footer on this route hides Visit and the map |
-| `/about` | `src/app/about/page.tsx` | Studio story and founder. No visit block and no map |
+| `/services` | `src/app/services/page.tsx` | Interior design, space planning, turnkey execution, and renovation. No contact paragraph in the page content; contact details remain in the shared layout |
+| `/testimonial` | `src/app/testimonial/page.tsx` | Ten portrait cards with a name, Pune neighbourhood, and centred play icon. The icon opens a “Video not available” dialog because no clips are attached. No written quotes. The footer hides Visit and the map |
+| `/about` | `src/app/about/page.tsx` | Founder profile, areas of experience, and the studio’s approach to renovation. No visit block or map in the page content |
 | Not found | `src/app/not-found.tsx` | Missing pages |
 
 `generateStaticParams` in the project page lists every slug. The page awaits `params` inside `<Suspense>` because Cache Components is enabled. Do not call `new Date()` or other unstable values during render.
@@ -60,7 +60,7 @@ To find the current deployment URL later, run `vercel ls` from this project dire
 
 ## Studio details
 
-Kept in `src/data/studio.ts` so the footer, About, Services, and WhatsApp button stay in sync.
+Kept in `src/data/studio.ts` so the footer, map link, and floating contact buttons stay in sync.
 
 - Address: 402, Iris Business Centre, Senapati Bapat Road, Shivajinagar, Pune, Maharashtra 411016
 - Hours: Monday – Saturday, 11:00 AM – 6:00 PM
@@ -70,7 +70,7 @@ Kept in `src/data/studio.ts` so the footer, About, Services, and WhatsApp button
 - Facebook: facebook.com/mahapragyaarchitects
 - LinkedIn: linkedin.com/company/mahapragya-architects
 - The footer links to the Pune location in Google Maps except on `/testimonial`. The About page content has no map or Visit section.
-- Founder on the About page: Arvind Kulkarni. His portrait is `public/founder-arvind-kulkarni.webp`. The page does not call him fictional.
+- The About page profiles Arvind Kulkarni, founder and studio lead, with his areas of practice and a short explanation of the studio’s renovation process. The portrait is `public/founder-arvind-kulkarni.webp`. Degree, institution, and years of experience have not been supplied; add them once provided.
 
 ## Projects
 
@@ -101,7 +101,8 @@ src/components/          header, footer, logo, photo frame, WhatsApp button, soc
 src/components/photo.tsx reserves image space, shows a loading spinner, and lazy-loads off-screen photos
 src/components/social_media_icon/  Instagram, Facebook, and LinkedIn SVG marks
 src/data/projects.ts     project list and image metadata
-src/data/testimonials.ts  testimonial names, neighbourhoods, quotes, and image filenames
+src/components/testimonial-gallery.tsx  portrait cards, play icons, and preview dialog
+src/data/testimonials.ts  testimonial names, neighbourhoods, and image filenames
 src/data/studio.ts       address, hours, phone, email, WhatsApp link, social URLs, map
 public/<project-slug>/   WebP photographs for that project
 public/images/testimonials/  square WebP portraits; no video files. Cards must not say the portraits are generated
