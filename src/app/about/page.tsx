@@ -35,6 +35,13 @@ export default function AboutPage() {
             finishes and reviewing details before installation.
           </p>
           <div className="mt-7 border-t border-line pt-5">
+            <h3 className="font-serif text-2xl tracking-tight">Education</h3>
+            <p className="mt-3 text-base leading-7 text-foreground">
+              Arvind completed his interior design studies in 1998 at the prestigious CEPT University
+              in Ahmedabad.
+            </p>
+          </div>
+          <div className="mt-6 border-t border-line pt-5">
             <h3 className="font-serif text-2xl tracking-tight">Experience & Focus</h3>
             <dl className="mt-3 grid gap-x-8 gap-y-4 text-sm leading-6 sm:grid-cols-2">
               <div>

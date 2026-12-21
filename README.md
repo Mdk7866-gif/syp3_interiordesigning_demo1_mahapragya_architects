@@ -42,7 +42,7 @@ To find the current deployment URL later, run `vercel ls` from this project dire
 | `/projects/[slug]` | `src/app/projects/[slug]/page.tsx` | Project title, short note, and every photo. Unknown slugs call `notFound()`. On phones each photo keeps its own shape. From `md` up, photos sit in an even two-column 4:3 grid |
 | `/services` | `src/app/services/page.tsx` | Interior design, space planning, turnkey execution, and renovation. No contact paragraph in the page content; contact details remain in the shared layout |
 | `/testimonial` | `src/app/testimonial/page.tsx` | Ten portrait cards with a name, Pune neighbourhood, and centred play icon. The icon opens a “Video not available” dialog because no clips are attached. No written quotes. The footer hides Visit and the map |
-| `/about` | `src/app/about/page.tsx` | Founder profile, areas of experience, and the studio’s approach to renovation. No visit block or map in the page content |
+| `/about` | `src/app/about/page.tsx` | Founder profile, areas of experience, education, and the studio’s approach to renovation. No visit block or map in the page content |
 | Not found | `src/app/not-found.tsx` | Missing pages |
 
 `generateStaticParams` in the project page lists every slug. The page awaits `params` inside `<Suspense>` because Cache Components is enabled. Do not call `new Date()` or other unstable values during render.
@@ -70,7 +70,7 @@ Kept in `src/data/studio.ts` so the footer, map link, and floating contact butto
 - Facebook: facebook.com/mahapragyaarchitects
 - LinkedIn: linkedin.com/company/mahapragya-architects
 - The footer links to the Pune location in Google Maps except on `/testimonial`. The About page content has no map or Visit section.
-- The About page profiles Arvind Kulkarni, founder and studio lead, with his areas of practice and a short explanation of the studio’s renovation process. The portrait is `public/founder-arvind-kulkarni.webp`. Degree, institution, and years of experience have not been supplied; add them once provided.
+- The About page profiles Arvind Kulkarni, founder and studio lead, with his areas of practice and a short explanation of the studio’s renovation process. The portrait is `public/founder-arvind-kulkarni.webp`. The Education section notes that he completed interior design studies at CEPT in Ahmedabad in 1998. A formal degree title and years of experience have not been supplied.
 
 ## Projects
 
